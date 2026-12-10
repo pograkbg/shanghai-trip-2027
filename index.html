@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>상해 여행 일정 (4박 5일)</title>
+<style>
+  :root { --bg:#f6f7fb; --card:#fff; --ink:#1d2433; --muted:#6b7385; --accent:#c8102e; --line:#e4e7ef; --tag:#eef2ff; --warn:#fff4e5; --warnink:#8a5a00; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,"Malgun Gothic","맑은 고딕",sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; }
+  header { background:linear-gradient(135deg,#c8102e,#8e0b20); color:#fff; padding:28px 20px 22px; }
+  header h1 { margin:0 0 6px; font-size:24px; }
+  header p { margin:0; opacity:.9; font-size:14px; }
+  nav { position:sticky; top:0; z-index:5; background:var(--card); border-bottom:1px solid var(--line); display:flex; overflow-x:auto; gap:4px; padding:8px; }
+  nav button { flex:0 0 auto; border:1px solid var(--line); background:#fff; border-radius:999px; padding:7px 13px; font-size:14px; cursor:pointer; color:var(--ink); }
+  nav button.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+  main { max-width:760px; margin:0 auto; padding:16px; }
+  section.day { display:none; }
+  section.day.active { display:block; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; margin-bottom:14px; }
+  .card h2 { margin:0 0 4px; font-size:19px; }
+  .sub { color:var(--muted); font-size:14px; margin-bottom:10px; }
+  .stay { display:inline-block; background:var(--tag); color:#3b4ac0; border-radius:8px; padding:4px 10px; font-size:13px; margin-top:4px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  td { padding:9px 4px; border-top:1px solid var(--line); vertical-align:top; }
+  td.time { width:78px; color:var(--accent); font-weight:600; white-space:nowrap; }
+  td .move { color:var(--muted); font-size:12.5px; }
+  td .memo { color:var(--muted); font-size:12.5px; margin-top:2px; }
+  .flag { background:var(--warn); color:var(--warnink); border-radius:6px; padding:1px 6px; font-size:12px; margin-left:4px; }
+  .notice { background:var(--warn); color:var(--warnink); border-radius:10px; padding:10px 12px; font-size:13.5px; margin-top:10px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .box { background:#fafbfd; border:1px solid var(--line); border-radius:10px; padding:10px; font-size:14px; }
+  .box b { display:block; margin-bottom:2px; }
+  ul.check { list-style:none; padding:0; margin:0; }
+  ul.check li { padding:8px 0; border-top:1px solid var(--line); font-size:14px; }
+  ul.check li:first-child { border-top:none; }
+  table.cost td { border-top:1px solid var(--line); }
+  table.cost td:last-child { text-align:right; white-space:nowrap; }
+  footer { text-align:center; color:var(--muted); font-size:12px; padding:20px; }
+  @media (max-width:520px) { .grid2 { grid-template-columns:1fr; } td.time { width:64px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>상해 여행 일정 (4박 5일)</h1>
+  <p>2027.1.9(토) 저녁 출발 ~ 1.13(수) 귀국 · 우전 포함</p>
+</header>
+
+<nav id="tabs">
+  <button class="active" data-day="1">1/9 토</button>
+  <button data-day="2">1/10 일</button>
+  <button data-day="3">1/11 월</button>
+  <button data-day="4">1/12 화</button>
+  <button data-day="5">1/13 수</button>
+  <button data-day="all">전체·비용</button>
+</nav>
+
+<main>
+
+<section class="day active" id="day1">
+  <div class="card">
+    <h2>Day 1 · 1/9 (토) 출발일</h2>
+    <div class="sub">인천 출발 → 푸동 도착 → 모타이 호텔 이동</div>
+    <table>
+      <tr><td class="time">14:10</td><td>인천공항 도착·수속<div class="memo">출발 2시간 전 도착</div></td></tr>
+      <tr><td class="time">16:10</td><td>인천 출발 (중국동방 직항)<div class="move">비행 약 2시간 10분</div></td></tr>
+      <tr><td class="time">17:20</td><td>푸동 도착·입국심사·수하물<div class="memo">약 1시간 여유</div></td></tr>
+      <tr><td class="time">18:30</td><td>푸동 → 모타이 호텔<div class="move">디디 약 1시간~1시간 30분 (저녁 정체 감안)</div></td></tr>
+      <tr><td class="time">19:30</td><td>모타이 호텔 체크인 후 휴식<div class="memo">체크인 가능 시간 사전 확인</div></td></tr>
+    </table>
+    <span class="stay">숙소: 모타이 호텔 1박째</span>
+  </div>
+</section>
+
+<section class="day" id="day2">
+  <div class="card">
+    <h2>Day 2 · 1/10 (일) 시내 관광</h2>
+    <div class="sub">예원 → 임시정부 → 신천지 → 난징동루 → 와이탄 야경</div>
+    <table>
+      <tr><td class="time">07:30</td><td>조식 (모타이 호텔)</td></tr>
+      <tr><td class="time">08:00</td><td>모타이 호텔 → 톈퉁루역<div class="move">도보 (역까지 거리 확인)</div></td></tr>
+      <tr><td class="time">08:20</td><td>톈퉁루역 → 예원역 (10호선)<div class="move">2정거장 (난징동루역 경유) 약 10~15분</div><div class="memo">예원 입장 전 도착</div></td></tr>
+      <tr><td class="time">09:00</td><td><b>예원</b> 입장 (1시간 20분)<div class="memo">개장 직후 입장 · 입장 마감 16:00<span class="flag">운영시간 확인</span></div></td></tr>
+      <tr><td class="time">10:30</td><td>예원 상점가 간식·쇼핑 (30분)<div class="memo">샤오양 성지엔 100위안 군만두 추천</div></td></tr>
+      <tr><td class="time">11:30</td><td>점심 (샤오양 성지엔 등, 1시간)</td></tr>
+      <tr><td class="time">12:45</td><td>예원역 → 신천지역 → 임시정부 유적지<div class="move">10호선 2정거장 (노서문역 경유) 약 10분 + 신천지역 2번 출구 도보 약 5분 (출처 미확인)</div><div class="memo">임시정부 유적지: 마당로 306롱 4호</div></td></tr>
+      <tr><td class="time">14:00</td><td><b>대한민국 임시정부 유적지</b> (50분)<div class="memo">오전 11:30~13:30 휴게라 오후 방문 · 입장료 20위안 · 내부 사진 촬영 금지<span class="flag">휴관일 확인</span></div></td></tr>
+      <tr><td class="time">15:00</td><td>신천지 산책·카페 (50분)<div class="memo">석고문 건물 거리, 디저트</div></td></tr>
+      <tr><td class="time">16:00</td><td>신천지역 → 난징동루역<div class="move">10호선 약 25분 (문서 기준)</div></td></tr>
+      <tr><td class="time">16:30</td><td>난징동루 보행가 구경·간식 (50분)<div class="memo">왕자샤 생전병 추천, 꼬마열차</div></td></tr>
+      <tr><td class="time">17:20</td><td>난징동루역 → 와이탄<div class="move">도보 15분</div></td></tr>
+      <tr><td class="time">17:35</td><td>와이탄 산책 (55분)<div class="memo">해질녘 조명 점등, 맞은편 동방명주 감상</div></td></tr>
+      <tr><td class="time">18:30</td><td>와이탄 인근 저녁 (1시간)<div class="memo">강변 전망 식당 또는 상해 가정식</div></td></tr>
+      <tr><td class="time">19:30</td><td>와이탄 야경 감상 (30분)<div class="memo">황푸강 야경</div></td></tr>
+      <tr><td class="time">20:30</td><td>와이탄 → 난징동루역 → 톈퉁루역 → 모타이 호텔<div class="move">도보 + 지하철 약 40분 (추정)</div></td></tr>
+    </table>
+    <span class="stay">숙소: 모타이 호텔 2박째</span>
+  </div>
+</section>
+
+<section class="day" id="day3">
+  <div class="card">
+    <h2>Day 3 · 1/11 (월) 홍커우 공원 · 우전 투어</h2>
+    <div class="sub">모타이 호텔 → 홍커우 공원 → 우전 (동책·유람선·서책 야경) → 데코호텔</div>
+    <table>
+      <tr><td class="time">08:00</td><td>조식 (모타이 호텔)</td></tr>
+      <tr><td class="time">08:30</td><td>모타이 호텔 체크아웃<div class="memo">짐 들고 이동 (보관 가능 여부 확인)</div></td></tr>
+      <tr><td class="time">09:00</td><td>모타이 호텔 → 홍커우 공원<div class="move">지하철 3·8호선 홍커우축구장역 하차 → 공원 도보 약 5분 (환승 경로·시간 확인 필요)</div></td></tr>
+      <tr><td class="time">10:00</td><td><b>홍커우 공원(루쉰공원)</b> 관람 (1시간 30분)<div class="memo">윤봉길 의거 관련 장소 관람 가능 여부 확인<span class="flag">개장 시간 확인</span></div></td></tr>
+      <tr><td class="time">11:30</td><td>점심 (홍커우 공원 근처, 1시간)</td></tr>
+      <tr><td class="time">12:45</td><td>집합 장소로 이동<div class="memo">홍커우 공원에서 집합 장소까지 이동 시간 확인</div></td></tr>
+      <tr><td class="time">13:00</td><td><b>우전 투어 집합·출발</b><div class="move">투어 버스 약 2시간</div></td></tr>
+      <tr><td class="time">15:15</td><td>우전 도착·동책 관광 (1시간 30분)<div class="memo">고즈넉한 수향 마을</div></td></tr>
+      <tr><td class="time">16:45</td><td><b>유람선 탑승</b> (40분)<div class="memo">유람선 포함 여부 예약 확인<span class="flag">포함 여부 확인</span></div></td></tr>
+      <tr><td class="time">17:30</td><td>우전 현지 저녁 (1시간)</td></tr>
+      <tr><td class="time">18:30</td><td><b>서책 야경</b> 감상 (1시간)<div class="memo">야간 조명이 가장 예쁜 시간</div></td></tr>
+      <tr><td class="time">20:00</td><td>우전 출발<div class="move">투어 버스 약 2시간</div></td></tr>
+      <tr><td class="time">21:00</td><td>시내 도착 (투어 하차)</td></tr>
+      <tr><td class="time">21:30</td><td>모타이 호텔에서 짐 찾기<div class="memo">짐 보관 요청 확인</div></td></tr>
+      <tr><td class="time">22:00</td><td>모타이 → 데코호텔 이동<div class="move">디디 약 1시간 (추정)</div></td></tr>
+      <tr><td class="time">23:30</td><td>데코호텔 도착 (예상)<div class="memo">교통 상황에 따라 변동</div></td></tr>
+    </table>
+    <span class="stay">숙소: 상해 데코호텔 1박째 (밤, 오전까지 모타이 호텔)</span>
+  </div>
+</section>
+
+<section class="day" id="day4">
+  <div class="card">
+    <h2>Day 4 · 1/12 (화) 디즈니 하루</h2>
+    <div class="sub">데코호텔 → 디즈니 종일 → 데코호텔 복귀</div>
+    <table>
+      <tr><td class="time">08:00</td><td>조식 (데코호텔)</td></tr>
+      <tr><td class="time">08:30</td><td>데코호텔 → 디즈니 이동<div class="move">데코 셔틀 (약 20분)</div></td></tr>
+      <tr><td class="time">09:00</td><td><b>디즈니 입장</b> (추정)<div class="memo">개장 직후 입장 목표 · 개장 시간 확인 · 인기 어트랙션 2시간</div></td></tr>
+      <tr><td class="time">12:00</td><td>점심 (디즈니 내 식당, 1시간)<div class="memo">화요일은 주말보다 혼잡 덜함 (예측 기준)</div></td></tr>
+      <tr><td class="time">13:00</td><td>어트랙션·쇼 (3시간 30분)<div class="memo">대기 시간 공식 앱 확인</div></td></tr>
+      <tr><td class="time">17:00</td><td>퍼레이드 관람 (1시간)<div class="memo">시간표 공식 앱 확인</div></td></tr>
+      <tr><td class="time">18:00</td><td>저녁 (디즈니 타운 또는 간단히, 1시간)</td></tr>
+      <tr><td class="time">19:30</td><td>불꽃놀이 관람 (30분)<div class="memo">1월 운영 여부 확인<span class="flag">운영 확인</span></div></td></tr>
+      <tr><td class="time">20:00</td><td>디즈니 → 데코호텔 복귀<div class="move">데코 셔틀</div><div class="memo">디즈니 운영시간은 자료마다 다름 (20:00~21:30)</div></td></tr>
+    </table>
+    <span class="stay">숙소: 상해 데코호텔 2박째</span>
+  </div>
+</section>
+
+<section class="day" id="day5">
+  <div class="card">
+    <h2>Day 5 · 1/13 (수) 귀국</h2>
+    <div class="sub">데코호텔 → 푸동 공항 → 인천</div>
+    <table>
+      <tr><td class="time">06:00</td><td>기상·간단한 조식</td></tr>
+      <tr><td class="time">06:30</td><td>데코호텔 체크아웃<div class="memo">짐 정리</div></td></tr>
+      <tr><td class="time">07:00</td><td>데코호텔 → 푸동 공항 이동<div class="move">무료 셔틀 우선 (운행 시간 확인), 불가 시 디디 40~50분 (출근 정체 감안)</div></td></tr>
+      <tr><td class="time">08:00</td><td>푸동공항 도착·수속<div class="memo">출발 2시간 전 도착 (08:25까지 필수)</div></td></tr>
+      <tr><td class="time">10:25</td><td>푸동 → 인천 (중국동방 직항)<div class="move">비행 약 2시간 05분</div><div class="memo">편명·시간 1월 기준 재확인<span class="flag">편명 확인</span></div></td></tr>
+      <tr><td class="time">13:30</td><td>인천 도착</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="day" id="all">
+  <div class="card">
+    <h2>숙소 배치</h2>
+    <div class="grid2">
+      <div class="box"><b>모타이 호텔 2박</b>1/9 · 1/10<br>1박 6만 원 (문서 기준)</div>
+      <div class="box"><b>상해 데코호텔 2박</b>1/11 · 1/12<br>약 5.7만 원/박 (문서 기준)</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>예상 비용</h2>
+    <div class="sub">문서 기준 · 1월 시세 아님</div>
+    <table class="cost">
+      <tr><td>항공 (중국동방 푸동 왕복, 3인)</td><td>약 1,155,000원</td></tr>
+      <tr><td>모타이 호텔 2박</td><td>약 12만 원</td></tr>
+      <tr><td>데코호텔 2박</td><td>약 11만 원</td></tr>
+      <tr><td>디디·지하철</td><td>약 ¥410~605</td></tr>
+      <tr><td>우전 투어</td><td>1인 예약가 확인</td></tr>
+      <tr><td>디즈니 입장권</td><td>공식 가격 확인</td></tr>
+    </table>
+    <div class="notice">항공은 중국동방 푸동 왕복 3인 기준 1,155,000원입니다. 날짜·세금·수하물 포함 여부를 확인하세요.</div>
+  </div>
+
+  <div class="card">
+    <h2>확인 필요 사항</h2>
+    <ul class="check">
+      <li>임시정부 유적지 1월 운영·월요일 휴관 여부 (1/10 일요일 배치)</li>
+      <li>예원 운영시간 (09:00~16:30, 문서 기준)</li>
+      <li>우전 투어 집합 장소·픽업 방식, 유람선 포함 여부</li>
+      <li>디즈니 1/12 운영시간과 퍼레이드·불꽃놀이 운영 여부</li>
+      <li>1/9 인천 16:10 편 날짜·요금(3인), 1/13 푸동 10:25 편 확인</li>
+      <li>데코호텔 체크인 시간·디즈니 셔틀 운행 시간</li>
+      <li>모타이 호텔 1/9~1/10, 데코호텔 1/11~1/12 예약·요금 확인</li>
+      <li>1/11 모타이 체크아웃 후 짐 보관 가능 여부</li>
+      <li>홍커우 공원(루쉰공원) 개장 시간·관람 장소 (9:00~16:00 자료는 출처 불확실)</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>문서 기준 시간·요금은 예상치입니다. 예약 전 공식 정보를 확인하세요.</footer>
+
+<script>
+  const tabs = document.querySelectorAll('#tabs button');
+  const sections = document.querySelectorAll('section.day');
+  tabs.forEach(btn => btn.addEventListener('click', () => {
+    tabs.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const target = btn.dataset.day;
+    sections.forEach(s => s.classList.remove('active'));
+    if (target === 'all') {
+      document.getElementById('all').classList.add('active');
+    } else {
+      document.getElementById('day' + target).classList.add('active');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }));
+</script>
+</body>
+</html>
