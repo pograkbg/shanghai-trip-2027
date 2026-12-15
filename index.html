@@ -23,27 +23,29 @@
   .stay { display:inline-block; background:var(--tag); color:#3b4ac0; border-radius:8px; padding:4px 10px; font-size:13px; margin-top:4px; }
   table { width:100%; border-collapse:collapse; font-size:14px; }
   td { padding:9px 4px; border-top:1px solid var(--line); vertical-align:top; }
-  td.time { width:78px; color:var(--accent); font-weight:600; white-space:nowrap; }
+  td.time { width:96px; color:var(--accent); font-weight:600; white-space:nowrap; }
   td .move { color:var(--muted); font-size:12.5px; }
   td .memo { color:var(--muted); font-size:12.5px; margin-top:2px; }
   .flag { background:var(--warn); color:var(--warnink); border-radius:6px; padding:1px 6px; font-size:12px; margin-left:4px; }
   .notice { background:var(--warn); color:var(--warnink); border-radius:10px; padding:10px 12px; font-size:13.5px; margin-top:10px; }
-  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-  .box { background:#fafbfd; border:1px solid var(--line); border-radius:10px; padding:10px; font-size:14px; }
-  .box b { display:block; margin-bottom:2px; }
   ul.check { list-style:none; padding:0; margin:0; }
   ul.check li { padding:8px 0; border-top:1px solid var(--line); font-size:14px; }
   ul.check li:first-child { border-top:none; }
-  table.cost td { border-top:1px solid var(--line); }
-  table.cost td:last-child { text-align:right; white-space:nowrap; }
+  table.plan td:first-child { width:110px; color:var(--muted); }
+  .hero { display:block; margin:0 0 12px; border-radius:10px; overflow:hidden; background:#eef1f7; color:inherit; text-decoration:none; }
+  .hero img { width:100%; height:160px; object-fit:cover; display:block; }
+  .hero .cap { font-size:12px; color:var(--muted); padding:4px 8px; }
+  .hero.ph { display:flex; align-items:center; justify-content:center; height:110px; color:var(--muted); font-size:14px; }
+  .heroes { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:0 0 12px; }
+  .heroes .hero { margin:0; }
+  .heroes .hero img { height:160px; }
   footer { text-align:center; color:var(--muted); font-size:12px; padding:20px; }
-  @media (max-width:520px) { .grid2 { grid-template-columns:1fr; } td.time { width:64px; } }
 </style>
 </head>
 <body>
 <header>
   <h1>상해 여행 일정 (4박 5일)</h1>
-  <p>2027.1.9(토) 저녁 출발 ~ 1.13(수) 귀국 · 우전 포함</p>
+  <p>2027.1.9(토) ~ 1.13(수) · 1/9 공항→예원 직행 반영</p>
 </header>
 
 <nav id="tabs">
@@ -52,47 +54,53 @@
   <button data-day="3">1/11 월</button>
   <button data-day="4">1/12 화</button>
   <button data-day="5">1/13 수</button>
-  <button data-day="all">전체·비용</button>
+  <button data-day="all">전체·확인</button>
 </nav>
 
 <main>
 
 <section class="day active" id="day1">
   <div class="card">
-    <h2>Day 1 · 1/9 (토) 출발일</h2>
-    <div class="sub">인천 출발 → 푸동 도착 → 모타이 호텔 이동</div>
+    <h2>Day 1 · 1/9 (토) 공항 → 예원 주간·야간</h2>
+    <div class="hero"><img src="img/yu-garden.jpg" alt="예원"><div class="cap">예원 · 사진 Wikimedia Commons (Shanghai - Yu Garden - 0034)</div></div>
+    <div class="sub">숙박: 모타이 호텔 (밤 체크인, 짐 들고 이동)</div>
     <table>
-      <tr><td class="time">14:10</td><td>인천공항 도착·수속<div class="memo">출발 2시간 전 도착</div></td></tr>
-      <tr><td class="time">16:10</td><td>인천 출발 (중국동방 직항)<div class="move">비행 약 2시간 10분</div></td></tr>
-      <tr><td class="time">17:20</td><td>푸동 도착·입국심사·수하물<div class="memo">약 1시간 여유</div></td></tr>
-      <tr><td class="time">18:30</td><td>푸동 → 모타이 호텔<div class="move">디디 약 1시간~1시간 30분 (저녁 정체 감안)</div></td></tr>
-      <tr><td class="time">19:30</td><td>모타이 호텔 체크인 후 휴식<div class="memo">체크인 가능 시간 사전 확인</div></td></tr>
+      <tr><td class="time">12:00</td><td>김포공항 출발<div class="memo">중국동방항공 MU0512 기준 (예약 재확인)<span class="flag">항공편 확인</span></div></td></tr>
+      <tr><td class="time">12:55</td><td>상하이 홍차오공항 도착<div class="move">上海虹桥国际机场 (T1/T2 확인)</div></td></tr>
+      <tr><td class="time">13:25~14:00</td><td>입국심사 및 수하물 수령<div class="memo">입국 20~40분, 수하물 15~30분</div></td></tr>
+      <tr><td class="time">14:00~14:50</td><td>공항 → 예원 (지하철 10호선)<div class="move">虹桥机场站 → 天潼路站 → 南京东路站 → 豫园站, 약 50분, 환승 없음</div></td></tr>
+      <tr><td class="time">15:00~15:10</td><td>豫园站 → 예원 입구<div class="move">도보 5~10분, 주소: 福佑路 137号 (추정)</div></td></tr>
+      <tr><td class="time">15:10~16:30</td><td><b>예원 주간 관람</b><div class="memo">입장 마감 16:00, 폐장 16:30. 16:30까지 나와야 함</div></td></tr>
+      <tr><td class="time">17:00~18:30</td><td>예원 푸드코트 저녁 + 상점가 산책 후 디저트<div class="move">저녁: 예원 푸드코트 (현장에서 바로 만드는 메뉴 위주, 보온등에 오래 둔 음식 피하기)<br>디저트: 许留山(허유산) 망고 디저트 (지점 메뉴·가격 확인)</div><div class="memo">상점별 영업시간 상이</div></td></tr>
+      <tr><td class="time">18:30~20:00</td><td><b>예원 야간 관람</b><div class="memo">야간 개장 및 별도 입장권 확인 필요<span class="flag">야간 개장 미확인</span></div></td></tr>
+      <tr><td class="time">20:00~20:30</td><td>豫园站 → 天潼路站 → 모타이 호텔<div class="move">지하철 2정거장 + 도보 5~10분, 짐 들고 이동</div></td></tr>
+      <tr><td class="time">20:30~21:00</td><td>모타이 호텔 체크인<div class="memo">체크인 가능 시간 사전 확인</div></td></tr>
     </table>
-    <span class="stay">숙소: 모타이 호텔 1박째</span>
   </div>
 </section>
 
 <section class="day" id="day2">
   <div class="card">
-    <h2>Day 2 · 1/10 (일) 시내 관광</h2>
-    <div class="sub">예원 → 임시정부 → 신천지 → 난징동루 → 와이탄 야경</div>
+    <h2>Day 2 · 1/10 (일) 임시정부 유적지 및 우전</h2>
+    <div class="heroes">
+      <div class="hero"><img src="img/provisional.jpg" alt="대한민국 임시정부"><div class="cap">대한민국 임시정부 · 사진 출처: chinaguide.kr</div></div>
+      <div class="hero"><img src="img/wuzhen-right.webp" alt="우전"><div class="cap">우전 · 사진 출처: Bing 이미지 검색 결과</div></div>
+    </div>
+    <div class="sub">숙박: 모타이 호텔 (우전 복귀 후 같은 호텔, 이동 없음)</div>
     <table>
-      <tr><td class="time">07:30</td><td>조식 (모타이 호텔)</td></tr>
-      <tr><td class="time">08:00</td><td>모타이 호텔 → 톈퉁루역<div class="move">도보 (역까지 거리 확인)</div></td></tr>
-      <tr><td class="time">08:20</td><td>톈퉁루역 → 예원역 (10호선)<div class="move">2정거장 (난징동루역 경유) 약 10~15분</div><div class="memo">예원 입장 전 도착</div></td></tr>
-      <tr><td class="time">09:00</td><td><b>예원</b> 입장 (1시간 20분)<div class="memo">개장 직후 입장 · 입장 마감 16:00<span class="flag">운영시간 확인</span></div></td></tr>
-      <tr><td class="time">10:30</td><td>예원 상점가 간식·쇼핑 (30분)<div class="memo">샤오양 성지엔 100위안 군만두 추천</div></td></tr>
-      <tr><td class="time">11:30</td><td>점심 (샤오양 성지엔 등, 1시간)</td></tr>
-      <tr><td class="time">12:45</td><td>예원역 → 신천지역 → 임시정부 유적지<div class="move">10호선 2정거장 (노서문역 경유) 약 10분 + 신천지역 2번 출구 도보 약 5분 (출처 미확인)</div><div class="memo">임시정부 유적지: 마당로 306롱 4호</div></td></tr>
-      <tr><td class="time">14:00</td><td><b>대한민국 임시정부 유적지</b> (50분)<div class="memo">오전 11:30~13:30 휴게라 오후 방문 · 입장료 20위안 · 내부 사진 촬영 금지<span class="flag">휴관일 확인</span></div></td></tr>
-      <tr><td class="time">15:00</td><td>신천지 산책·카페 (50분)<div class="memo">석고문 건물 거리, 디저트</div></td></tr>
-      <tr><td class="time">16:00</td><td>신천지역 → 난징동루역<div class="move">10호선 약 25분 (문서 기준)</div></td></tr>
-      <tr><td class="time">16:30</td><td>난징동루 보행가 구경·간식 (50분)<div class="memo">왕자샤 생전병 추천, 꼬마열차</div></td></tr>
-      <tr><td class="time">17:20</td><td>난징동루역 → 와이탄<div class="move">도보 15분</div></td></tr>
-      <tr><td class="time">17:35</td><td>와이탄 산책 (55분)<div class="memo">해질녘 조명 점등, 맞은편 동방명주 감상</div></td></tr>
-      <tr><td class="time">18:30</td><td>와이탄 인근 저녁 (1시간)<div class="memo">강변 전망 식당 또는 상해 가정식</div></td></tr>
-      <tr><td class="time">19:30</td><td>와이탄 야경 감상 (30분)<div class="memo">황푸강 야경</div></td></tr>
-      <tr><td class="time">20:30</td><td>와이탄 → 난징동루역 → 톈퉁루역 → 모타이 호텔<div class="move">도보 + 지하철 약 40분 (추정)</div></td></tr>
+      <tr><td class="time">07:30</td><td>기상 및 조식</td></tr>
+      <tr><td class="time">08:30</td><td>호텔 출발 → 텐통루역<div class="move">도보 5~10분</div></td></tr>
+      <tr><td class="time">08:40~09:05</td><td>10호선: 天潼路站 → 新天地站<div class="move">4정거장, 약 15~20분 (老西门站 경유)</div></td></tr>
+      <tr><td class="time">09:05~09:15</td><td>신천지역 → 임시정부 유적지<div class="move">신천지역 2번 출구 도보 약 5~10분 (출처 미확인)</div></td></tr>
+      <tr><td class="time">09:20~10:50</td><td><b>대한민국 임시정부 유적지</b><div class="memo">马当路306弄4号 (마당로 306롱 4호). 일요일 운영·입장 가능 여부 재확인<span class="flag">운영 확인</span></div></td></tr>
+      <tr><td class="time">10:50</td><td>임시정부 출발 → 신천지역 (도보 5~10분) → 人民广场站 (신천지역 → 老西门站 경유 약 20분)<div class="move">11:30 집합 장소 근처 도착 목표. 人民广场站 → 신세계 난상 백화점 이동 경로 확인 필요</div></td></tr>
+      <tr><td class="time">11:30~12:10</td><td>점심: 라오반자이 (老半斋, 추정)<div class="move">현지 직장인이 많은 식당. 육수 국수·돼지고기 덮밥이 대표 메뉴, 향신료가 강하지 않음. 위치·주소 확인 필요</div></td></tr>
+      <tr><td class="time">12:10</td><td>가이드 미팅 (집합)<div class="move">上海新世界城南商场 (신세계 난상 백화점 남문 맞은편 시티투어버스 대기 뒤편)</div><div class="memo">택시 이용 시 新世界城南二门 (南京西路与西藏中路交叉口). 집합 사진 확인</div></td></tr>
+      <tr><td class="time">12:30</td><td><b>우전 투어 출발</b><div class="move">버스 약 90분 (추정)</div></td></tr>
+      <tr><td class="time">14:00~15:30</td><td>우전 동책 관광<div class="memo">90분, 운하 나룻배 포함, 박물관 관람</div></td></tr>
+      <tr><td class="time">15:30~18:30</td><td>우전 서책 자유시간<div class="memo">180분, 식사 미포함 (야경 감상)</div></td></tr>
+      <tr><td class="time">19:30</td><td>우전 집합, 상하이 복귀 출발<div class="memo">동계(11~4월) 기준, 소요 2시간</div></td></tr>
+      <tr><td class="time">21:30~22:00</td><td>상하이 도착 · 해산<div class="move">신세계백화점 앞. 이후 모타이 호텔 이동 (교통상황 확인)</div></td></tr>
     </table>
     <span class="stay">숙소: 모타이 호텔 2박째</span>
   </div>
@@ -100,44 +108,51 @@
 
 <section class="day" id="day3">
   <div class="card">
-    <h2>Day 3 · 1/11 (월) 홍커우 공원 · 우전 투어</h2>
-    <div class="sub">모타이 호텔 → 홍커우 공원 → 우전 (동책·유람선·서책 야경) → 데코호텔</div>
+    <h2>Day 3 · 1/11 (월) 홍커우·신천지·난징동루·와이탄</h2>
+    <div class="heroes">
+      <div class="hero"><img src="img/lu-xun.jpg" alt="홍커우 공원"><div class="cap">홍커우 공원 · 사진 Wikimedia Commons (Lu Xun Mausoleum)</div></div>
+      <div class="hero"><img src="img/bund.jpg" alt="와이탄 야경"><div class="cap">와이탄 야경 · 사진 Wikimedia Commons (The Bund, Shanghai at night)</div></div>
+    </div>
+    <div class="sub">숙박: 데코호텔 (모타이 체크아웃 후 짐 보관, 저녁에 짐 수령)</div>
     <table>
       <tr><td class="time">08:00</td><td>조식 (모타이 호텔)</td></tr>
-      <tr><td class="time">08:30</td><td>모타이 호텔 체크아웃<div class="memo">짐 들고 이동 (보관 가능 여부 확인)</div></td></tr>
-      <tr><td class="time">09:00</td><td>모타이 호텔 → 홍커우 공원<div class="move">지하철 3·8호선 홍커우축구장역 하차 → 공원 도보 약 5분 (환승 경로·시간 확인 필요)</div></td></tr>
-      <tr><td class="time">10:00</td><td><b>홍커우 공원(루쉰공원)</b> 관람 (1시간 30분)<div class="memo">윤봉길 의거 관련 장소 관람 가능 여부 확인<span class="flag">개장 시간 확인</span></div></td></tr>
-      <tr><td class="time">11:30</td><td>점심 (홍커우 공원 근처, 1시간)</td></tr>
-      <tr><td class="time">12:45</td><td>집합 장소로 이동<div class="memo">홍커우 공원에서 집합 장소까지 이동 시간 확인</div></td></tr>
-      <tr><td class="time">13:00</td><td><b>우전 투어 집합·출발</b><div class="move">투어 버스 약 2시간</div></td></tr>
-      <tr><td class="time">15:15</td><td>우전 도착·동책 관광 (1시간 30분)<div class="memo">고즈넉한 수향 마을</div></td></tr>
-      <tr><td class="time">16:45</td><td><b>유람선 탑승</b> (40분)<div class="memo">유람선 포함 여부 예약 확인<span class="flag">포함 여부 확인</span></div></td></tr>
-      <tr><td class="time">17:30</td><td>우전 현지 저녁 (1시간)</td></tr>
-      <tr><td class="time">18:30</td><td><b>서책 야경</b> 감상 (1시간)<div class="memo">야간 조명이 가장 예쁜 시간</div></td></tr>
-      <tr><td class="time">20:00</td><td>우전 출발<div class="move">투어 버스 약 2시간</div></td></tr>
-      <tr><td class="time">21:00</td><td>시내 도착 (투어 하차)</td></tr>
-      <tr><td class="time">21:30</td><td>모타이 호텔에서 짐 찾기<div class="memo">짐 보관 요청 확인</div></td></tr>
-      <tr><td class="time">22:00</td><td>모타이 → 데코호텔 이동<div class="move">디디 약 1시간 (추정)</div></td></tr>
-      <tr><td class="time">23:30</td><td>데코호텔 도착 (예상)<div class="memo">교통 상황에 따라 변동</div></td></tr>
+      <tr><td class="time">09:00</td><td>모타이 호텔 체크아웃<div class="memo">짐 보관 가능 여부 사전 확인</div></td></tr>
+      <tr><td class="time">09:30~11:00</td><td><b>홍커우 공원(루쉰묘)</b> 관람<div class="move">모타이 → 天潼路站(10호선) → 南京东路·豫园 경유 → 老西门站에서 8호선 환승 → 虹口足球场站 (환승 1회, 약 40~50분, 추정). 虹口足球场站 하차 후 남문 도보 약 2분 (확인 필요)</div><div class="memo">운영 시간·기념 장소 확인 · "매헌"이 아니라 매정·매원 가능성<span class="flag">운영 확인</span></div></td></tr>
+      <tr><td class="time">11:00~12:00</td><td>이동 (홍커우 → 南京西路)<div class="move">8호선 虹口足球场站 → 人民广场站 환승 → 2호선 南京西路站 (약 30~40분, 추정) 또는 디디</div></td></tr>
+      <tr><td class="time">12:00~13:00</td><td>점심: 난징시루 지엔빙 (南京西路 煎饼, 추정)<div class="move">중국식 지엔빙. 위치·주소 확인 필요</div></td></tr>
+      <tr><td class="time">13:00~14:00</td><td><b>스타벅스 리저브</b> (커피 한 잔)<div class="move">南京西路 789号 (兴业太古汇), 2호선 南京西路站 근처, 출구 확인 필요</div></td></tr>
+      <tr><td class="time">14:00~14:20</td><td>이동<div class="move">南京西路 → 新天地 (디디 권장, 약 10~15분, 추정)</div></td></tr>
+      <tr><td class="time">14:20~16:00</td><td>신천지 산책 및 카페<div class="move">新天地站 주변</div></td></tr>
+      <tr><td class="time">16:00~16:30</td><td>이동<div class="move">新天地站 → 南京东路站 (10호선 3정거장, 약 10~15분, 추정)</div></td></tr>
+      <tr><td class="time">16:30~18:00</td><td>난징동루 산책 및 쇼핑<div class="move">南京东路站</div></td></tr>
+      <tr><td class="time">18:30~19:30</td><td><b>와이탄 야경</b><div class="memo">일몰·조명 점등 시간 확인</div></td></tr>
+      <tr><td class="time">19:30~20:30</td><td>저녁 (후보 택1): 来来小笼 (라이라이샤오롱, 샤오롱바오) 또는 Autumn Flavor (소추가정식)<div class="move">난징동루 주변. 위치·주소 확인 필요</div></td></tr>
+      <tr><td class="time">20:30~20:45</td><td>南京东路站까지 도보<div class="move">식당에서 약 5~10분 (식당 위치에 따라 다름)</div></td></tr>
+      <tr><td class="time">20:45~21:00</td><td>지하철 10호선<div class="move">南京东路站 → 天潼路站 (1정거장, 약 3~5분)</div></td></tr>
+      <tr><td class="time">21:00~21:10</td><td>모타이 호텔 도보, 짐 수령<div class="move">天潼路站 → 七浦路 방향 도보 약 5~10분</div></td></tr>
+      <tr><td class="time">21:10~21:30</td><td>디디로 데코호텔 이동<div class="move">캐리어를 실을 수 있는 차량 선택, 약 20~30분 (추정)</div></td></tr>
+      <tr><td class="time">21:30 전후</td><td>데코호텔 체크인</td></tr>
     </table>
-    <span class="stay">숙소: 상해 데코호텔 1박째 (밤, 오전까지 모타이 호텔)</span>
+    <span class="stay">숙소: 상해 데코호텔 1박째</span>
   </div>
 </section>
 
 <section class="day" id="day4">
   <div class="card">
-    <h2>Day 4 · 1/12 (화) 디즈니 하루</h2>
-    <div class="sub">데코호텔 → 디즈니 종일 → 데코호텔 복귀</div>
+    <h2>Day 4 · 1/12 (화) 상하이 디즈니랜드</h2>
+    <div class="hero"><img src="img/disney.jpg" alt="상하이 디즈니랜드"><div class="cap">상하이 디즈니랜드 · 사진 Wikimedia Commons (Shanghai Disneyland Castle Night)</div></div>
+    <div class="sub">숙박: 데코호텔</div>
     <table>
-      <tr><td class="time">08:00</td><td>조식 (데코호텔)</td></tr>
-      <tr><td class="time">08:30</td><td>데코호텔 → 디즈니 이동<div class="move">데코 셔틀 (약 20분)</div></td></tr>
-      <tr><td class="time">09:00</td><td><b>디즈니 입장</b> (추정)<div class="memo">개장 직후 입장 목표 · 개장 시간 확인 · 인기 어트랙션 2시간</div></td></tr>
-      <tr><td class="time">12:00</td><td>점심 (디즈니 내 식당, 1시간)<div class="memo">화요일은 주말보다 혼잡 덜함 (예측 기준)</div></td></tr>
-      <tr><td class="time">13:00</td><td>어트랙션·쇼 (3시간 30분)<div class="memo">대기 시간 공식 앱 확인</div></td></tr>
-      <tr><td class="time">17:00</td><td>퍼레이드 관람 (1시간)<div class="memo">시간표 공식 앱 확인</div></td></tr>
-      <tr><td class="time">18:00</td><td>저녁 (디즈니 타운 또는 간단히, 1시간)</td></tr>
-      <tr><td class="time">19:30</td><td>불꽃놀이 관람 (30분)<div class="memo">1월 운영 여부 확인<span class="flag">운영 확인</span></div></td></tr>
-      <tr><td class="time">20:00</td><td>디즈니 → 데코호텔 복귀<div class="move">데코 셔틀</div><div class="memo">디즈니 운영시간은 자료마다 다름 (20:00~21:30)</div></td></tr>
+      <tr><td class="time">07:30</td><td>기상 및 조식</td></tr>
+      <tr><td class="time">08:30</td><td>데코호텔 출발<div class="move">교통수단·이동시간 확인</div></td></tr>
+      <tr><td class="time">09:00</td><td>디즈니랜드 도착 목표<div class="memo">실제 개장시간 확인</div></td></tr>
+      <tr><td class="time">09:00~12:00</td><td>인기 어트랙션 이용<div class="memo">운영·대기시간에 따라 조정</div></td></tr>
+      <tr><td class="time">12:00~13:00</td><td>점심 식사</td></tr>
+      <tr><td class="time">13:00~16:30</td><td>어트랙션 및 공연 관람</td></tr>
+      <tr><td class="time">16:30~17:30</td><td>퍼레이드 관람 목표<div class="memo">당일 공연시간표 확인</div></td></tr>
+      <tr><td class="time">17:30~18:30</td><td>저녁 식사</td></tr>
+      <tr><td class="time">18:30~20:00</td><td>야간 쇼 및 야경 관람<div class="memo">운영 여부·시간 확인</div></td></tr>
+      <tr><td class="time">20:00~21:00</td><td>호텔 복귀 목표<div class="memo">폐장시간에 따라 조정</div></td></tr>
     </table>
     <span class="stay">숙소: 상해 데코호텔 2박째</span>
   </div>
@@ -146,60 +161,120 @@
 <section class="day" id="day5">
   <div class="card">
     <h2>Day 5 · 1/13 (수) 귀국</h2>
-    <div class="sub">데코호텔 → 푸동 공항 → 인천</div>
+    <div class="sub">데코호텔 체크아웃 후 귀국</div>
     <table>
-      <tr><td class="time">06:00</td><td>기상·간단한 조식</td></tr>
-      <tr><td class="time">06:30</td><td>데코호텔 체크아웃<div class="memo">짐 정리</div></td></tr>
-      <tr><td class="time">07:00</td><td>데코호텔 → 푸동 공항 이동<div class="move">무료 셔틀 우선 (운행 시간 확인), 불가 시 디디 40~50분 (출근 정체 감안)</div></td></tr>
-      <tr><td class="time">08:00</td><td>푸동공항 도착·수속<div class="memo">출발 2시간 전 도착 (08:25까지 필수)</div></td></tr>
-      <tr><td class="time">10:25</td><td>푸동 → 인천 (중국동방 직항)<div class="move">비행 약 2시간 05분</div><div class="memo">편명·시간 1월 기준 재확인<span class="flag">편명 확인</span></div></td></tr>
-      <tr><td class="time">13:30</td><td>인천 도착</td></tr>
+      <tr><td class="time">06:00</td><td>기상 및 짐 정리</td></tr>
+      <tr><td class="time">06:30</td><td>데코호텔 체크아웃</td></tr>
+      <tr><td class="time">이후</td><td>귀국</td></tr>
     </table>
   </div>
 </section>
 
 <section class="day" id="all">
   <div class="card">
-    <h2>숙소 배치</h2>
-    <div class="grid2">
-      <div class="box"><b>모타이 호텔 2박</b>1/9 · 1/10<br>1박 6만 원 (문서 기준)</div>
-      <div class="box"><b>상해 데코호텔 2박</b>1/11 · 1/12<br>약 5.7만 원/박 (문서 기준)</div>
-    </div>
-  </div>
-
-  <div class="card">
-    <h2>예상 비용</h2>
-    <div class="sub">문서 기준 · 1월 시세 아님</div>
-    <table class="cost">
-      <tr><td>항공 (중국동방 푸동 왕복, 3인)</td><td>약 1,155,000원</td></tr>
-      <tr><td>모타이 호텔 2박</td><td>약 12만 원</td></tr>
-      <tr><td>데코호텔 2박</td><td>약 11만 원</td></tr>
-      <tr><td>디디·지하철</td><td>약 ¥410~605</td></tr>
-      <tr><td>우전 투어</td><td>1인 예약가 확인</td></tr>
-      <tr><td>디즈니 입장권</td><td>공식 가격 확인</td></tr>
+    <h2>역 발음</h2>
+    <table class="plan">
+      <tr><td>虹桥机场站</td><td>훙차오 지창역 (홍차오 공항역)</td></tr>
+      <tr><td>天潼路站</td><td>톈퉁루역</td></tr>
+      <tr><td>南京东路站</td><td>난징둥루역</td></tr>
+      <tr><td>豫园站</td><td>위위안역 (예원역)</td></tr>
+      <tr><td>老西门站</td><td>라오시먼역</td></tr>
+      <tr><td>大世界站</td><td>다스제역</td></tr>
+      <tr><td>人民广场站</td><td>런민광창역</td></tr>
+      <tr><td>虹口足球场站</td><td>훙커우 쭈치우창역</td></tr>
+      <tr><td>南京西路站</td><td>난징시루역</td></tr>
+      <tr><td>新天地站</td><td>신톈디역</td></tr>
     </table>
-    <div class="notice">항공은 중국동방 푸동 왕복 3인 기준 1,155,000원입니다. 날짜·세금·수하물 포함 여부를 확인하세요.</div>
+    <div class="notice">한국어 표기는 대략적인 소리입니다. 실제 발음은 현지 안내방송을 들어보세요.</div>
+  </div>
+  <div class="card">
+    <h2>지하철 출구</h2>
+    <table class="plan">
+      <tr><td>虹桥机场站 (10호선)</td><td>공항 출발 · 확인 필요</td></tr>
+      <tr><td>天潼路站 (10호선)</td><td>모타이 호텔 · 확인 필요 (七浦路 방향)</td></tr>
+      <tr><td>豫园站 (10호선)</td><td>예원 입구 · 확인 필요</td></tr>
+      <tr><td>新天地站 (10호선)</td><td>임시정부 (1/10) · 2번 출구 (출처 미확인)</td></tr>
+      <tr><td>虹口足球场站 (3·8호선)</td><td>홍커우 공원 (1/11) · 남문 방향 확인 필요</td></tr>
+      <tr><td>南京东路站 (10호선)</td><td>난징동루·와이탄 (1/11) · 확인 필요</td></tr>
+    </table>
+    <div class="notice">출구 번호는 출발 전 지도 앱에서 역 출구 목록과 도착 지점 기준으로 다시 확인하세요.</div>
+  </div>
+  <div class="card">
+    <h2>지도 링크 (高德 지도)</h2>
+    <ul class="check">
+      <li><a href="https://map.amap.com/subway/index.html?&3100" target="_blank">상하이 지하철 노선도</a></li>
+      <li><a href="https://www.amap.com/search?query=%E7%A6%8F%E4%BD%91%E8%B7%AF137%E5%8F%B7" target="_blank">예원 (福佑路 137号)</a></li>
+      <li><a href="https://www.amap.com/search?query=%E9%A9%AC%E5%BD%93%E8%B7%AF306%E5%BC%844%E5%8F%B7" target="_blank">대한민국 임시정부 (马当路306弄4号)</a></li>
+      <li><a href="https://www.amap.com/search?query=%E5%8C%97%E5%9B%9B%E5%B7%9D%E8%B7%AF2288%E5%8F%B7" target="_blank">홍커우 공원 (北四川路2288号)</a></li>
+      <li><a href="https://www.amap.com/search?query=%E4%B8%83%E6%B5%A6%E8%B7%AF" target="_blank">모타이 호텔 주변 (七浦路)</a></li>
+      <li><a href="https://www.amap.com/search?query=%E4%B8%8A%E6%B5%B7%E6%96%B0%E4%B8%96%E7%95%8C%E5%9F%8E%E5%8D%97%E5%95%86%E5%9C%BA" target="_blank">우전 집합 장소: 신세계 난상 백화점 (上海新世界城南商场)</a></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>교통 경로 (지하철·디디)</h2>
+    <table class="plan">
+      <tr><td>홍차오공항 → 예원</td><td>지하철 10호선, 虹桥机场站 → 豫园站, 약 50분 (환승 없음)</td></tr>
+      <tr><td>홍차오공항 → 모타이</td><td>디디 (대안), 七浦路, 약 40~60분</td></tr>
+      <tr><td>예원 → 모타이</td><td>10호선 豫园站 → 天潼路站 + 도보, 약 25분</td></tr>
+      <tr><td>텐통루역 → 신천지역</td><td>10호선, 天潼路站 → 南京东路站 → 豫园站 → 老西门站 → 新天地站, 약 15~20분</td></tr>
+      <tr><td>모타이 → 홍커우 공원</td><td>10호선 天潼路站 → 老西门站 → 8호선 환승 → 虹口足球场站, 약 40~50분 (추정)</td></tr>
+      <tr><td>난징동루 → 모타이</td><td>10호선 南京东路站 → 天潼路站 (1정거장), 약 3~5분</td></tr>
+    </table>
   </div>
 
   <div class="card">
-    <h2>확인 필요 사항</h2>
+    <h2>주요 장소 (주소)</h2>
+    <table class="plan">
+      <tr><td>예원 정원</td><td>福佑路 137号 (추정, 확인 필요) · 1/9 주간·야간</td></tr>
+      <tr><td>임시정부 유적지</td><td>马当路306弄4号 (4 Lane 306 Madang Road) · 1/10 오전</td></tr>
+      <tr><td>우전 동책·서책</td><td>Wuzhen, Tongxiang, Zhejiang · 1/10</td></tr>
+      <tr><td>홍커우 공원(루쉰공원)</td><td>北四川路 2288号 (No. 2288 North Sichuan Road) · 1/11 오전</td></tr>
+      <tr><td>신천지 / 난징동루 / 와이탄</td><td>Xintiandi / Nanjing East Road / The Bund · 1/11</td></tr>
+      <tr><td>상하이 디즈니랜드</td><td>Shanghai Disney Resort, Pudong · 1/12</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>숙박 및 짐 이동</h2>
+    <table class="plan">
+      <tr><td>1/9(토)</td><td>모타이 호텔 — 공항에서 짐 들고 이동, 밤 체크인</td></tr>
+      <tr><td>1/10(일)</td><td>모타이 호텔 — 우전 시 큰 짐 보관, 복귀 후 동일 객실</td></tr>
+      <tr><td>1/11(월)</td><td>데코호텔 — 오전 모타이 체크아웃 후 짐 보관, 저녁 수령 후 이동</td></tr>
+      <tr><td>1/12(화)</td><td>데코호텔 — 숙박</td></tr>
+      <tr><td>1/13(수)</td><td>귀국 — 데코호텔 체크아웃 후 귀국</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>검토 메모 (확인 필요)</h2>
     <ul class="check">
-      <li>임시정부 유적지 1월 운영·월요일 휴관 여부 (1/10 일요일 배치)</li>
-      <li>예원 운영시간 (09:00~16:30, 문서 기준)</li>
-      <li>우전 투어 집합 장소·픽업 방식, 유람선 포함 여부</li>
-      <li>디즈니 1/12 운영시간과 퍼레이드·불꽃놀이 운영 여부</li>
-      <li>1/9 인천 16:10 편 날짜·요금(3인), 1/13 푸동 10:25 편 확인</li>
-      <li>데코호텔 체크인 시간·디즈니 셔틀 운행 시간</li>
-      <li>모타이 호텔 1/9~1/10, 데코호텔 1/11~1/12 예약·요금 확인</li>
-      <li>1/11 모타이 체크아웃 후 짐 보관 가능 여부</li>
-      <li>홍커우 공원(루쉰공원) 개장 시간·관람 장소 (9:00~16:00 자료는 출처 불확실)</li>
+      <li>1/9 항공: 수정본 김포 12:00 MU0512 → 홍차오 12:55. 확정 정보(중국동방 인천 16:10 → 푸동 17:20)와 다름</li>
+      <li>1/9 예원: 입장 마감 16:00, 폐장 16:30 (민간 여행 사이트 기준, 공식 확인 필요). 야간 재입장 가능 여부 미확인</li>
+      <li>1/10 임시정부 09:20~10:20: 휴게 시간(11:30~13:30) 전에 끝나는지 확인</li>
+      <li>"매헌" 명칭: 매정(梅亭)·매원(梅园) 가능성</li>
+      <li>모타이 호텔 중국어 주소: 예약 확인서 기준으로 교체 필요</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>출발 전 체크리스트</h2>
+    <ul class="check">
+      <li>왕복 항공편 번호·시각·터미널 재확인</li>
+      <li>1/9 예원 주간 개장·입장 마감·폐장 확인</li>
+      <li>1/9 예원 야간 개장 및 재입장·별도 입장권 여부</li>
+      <li>1/10 임시정부 일요일 운영·입장 조건 확인</li>
+      <li>우전 투어 집합 장소·출발시간·유람선 포함 여부</li>
+      <li>디디 계정 등록, 해외 결제 수단, 공항 승차 위치 확인</li>
+      <li>홍커우 공원 기념 시설 월요일 운영 여부</li>
+      <li>디즈니 1/12 개장·퍼레이드·야간 쇼 확인</li>
+      <li>데코호텔 → 푸동공항 이동시간 및 교통수단</li>
     </ul>
   </div>
 </section>
 
 </main>
 
-<footer>문서 기준 시간·요금은 예상치입니다. 예약 전 공식 정보를 확인하세요.</footer>
+<footer>수정본 기준. 운영시간·요금·교통시간은 예약 전 공식 정보로 확인하세요.</footer>
 
 <script>
   const tabs = document.querySelectorAll('#tabs button');
@@ -209,11 +284,7 @@
     btn.classList.add('active');
     const target = btn.dataset.day;
     sections.forEach(s => s.classList.remove('active'));
-    if (target === 'all') {
-      document.getElementById('all').classList.add('active');
-    } else {
-      document.getElementById('day' + target).classList.add('active');
-    }
+    document.getElementById(target === 'all' ? 'all' : 'day' + target).classList.add('active');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }));
 </script>
